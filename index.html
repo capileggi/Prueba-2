@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>Test Turnos + Sheets</title>
+<body style="font-family:system-ui; padding:20px">
+  <h1>Test Turnos + Google Sheets</h1>
+
+  <button id="guardar">Guardar demo</button>
+  <button id="leer">Leer demo</button>
+
+  <pre id="salida" style="background:#111;color:#0f0;padding:12px;white-space:pre-wrap;margin-top:12px"></pre>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxoRE6qL6yI3LK8GIxW0wkFzD6W_MqBaBBjYr6jK_08Pnk6GwjQsZtucUOjo-1D_6oHww/exec";
+
+document.getElementById('guardar').onclick = async () => {
+  const r = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      fecha: "2025-09-15",
+      hora: "20:00",
+      empleado: "Carlos",
+      sector: "Cocina"
+    })
+  });
+  const json = await r.json();
+  document.getElementById('salida').textContent = "Guardado: " + JSON.stringify(json);
+};
+
+document.getElementById('leer').onclick = async () => {
+  const r = await fetch(API_URL);
+  const data = await r.json();
+  document.getElementById('salida').textContent = "Leído:\n" + JSON.stringify(data, null, 2);
+};
+</script>
+</body>
+</html>
